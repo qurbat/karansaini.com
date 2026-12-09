@@ -33,7 +33,7 @@ Given the critical role of EVMs in India's elections, it is essential to have a 
 
 ["What BharOS, India's 'homegrown' answer to Android, says about our credulity" - **October 20, 2023** - thenewsminute.com](https://www.thenewsminute.com/news/what-bharos-indias-homegrown-answer-to-android-says-about-our-credulity)
 
-India's much-publicised 'indigenously developed' mobile operating system appears to be little more than a cosmetic reskin of GrapheneOS — a reminder to verify before promoting technology as secure merely because it is domestic.
+India's much-publicised 'indigenously developed' mobile operating system appears to be little more than a cosmetic reskin of GrapheneOS - a reminder to verify before promoting technology as secure merely because it is domestic.
 
 ["'Puttaswamy' and the fading promise of a right" - **August 27, 2022** - thehindu.com](https://www.thehindu.com/opinion/op-ed/puttaswamy-and-the-fading-promise-of-a-right/article65814902.ece)
 

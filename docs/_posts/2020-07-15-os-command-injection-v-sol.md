@@ -15,7 +15,7 @@ tags:
 # Command injection vulnerability in V-SOL home networking devices
 This article details an arbitrary OS command injection vulnerability present in the management portal for several GPON home routers manufactured by Guangzhou V-SOLUTION (&#8220;V-SOL&#8221;). V-SOL manufactures a variety of FTTH and FTTB products, including residential gateway devices, network switches, line termination devices, and more.
 
-This vulnerability was discovered and reported to the vendor in February of 2020, and to date, a patch has not been released. I decided that I would publish details about this specific vulnerability shortly after researchers Pierre Kim and Alexandre Torres published their own work documenting what they surmised to be <a aria-label="undefined (opens in a new tab)" href="https://pierrekim.github.io/blog/2020-07-07-cdata-olt-0day-vulnerabilities.html" target="_blank" rel="noreferrer noopener">potential backdoor accounts</a> present in optical line termination devices manufactured by vendor &#8216;C-Data&#8217; — as well as those <a aria-label="undefined (opens in a new tab)" href="https://pierrekim.github.io/blog/2020-07-14-v-sol-olt-0day-vulnerabilities.html" target="_blank" rel="noreferrer noopener">manufactured by V-SOL.</a>
+This vulnerability was discovered and reported to the vendor in February of 2020, and to date, a patch has not been released. I decided that I would publish details about this specific vulnerability shortly after researchers Pierre Kim and Alexandre Torres published their own work documenting what they surmised to be <a aria-label="undefined (opens in a new tab)" href="https://pierrekim.github.io/blog/2020-07-07-cdata-olt-0day-vulnerabilities.html" target="_blank" rel="noreferrer noopener">potential backdoor accounts</a> present in optical line termination devices manufactured by vendor &#8216;C-Data&#8217; - as well as those <a aria-label="undefined (opens in a new tab)" href="https://pierrekim.github.io/blog/2020-07-14-v-sol-olt-0day-vulnerabilities.html" target="_blank" rel="noreferrer noopener">manufactured by V-SOL.</a>
 
 ## CVE-2020-8958
 
@@ -322,7 +322,7 @@ wscd
 xmlconfig
 ~~~
 
-_Note:_ It was found that executing the `flash_eraseall` command on a vulnerable device will — for most purposes — result in the device being stuck in a perpetually bricked state.
+_Note:_ It was found that executing the `flash_eraseall` command on a vulnerable device will - for most purposes - result in the device being stuck in a perpetually bricked state.
 
 The device utilizes BusyBox and is somewhat limited in terms of supported functions. A list of available functions can be found below.
 
@@ -336,7 +336,7 @@ sh, sleep, stty, tar, top, traceroute, umount, vconfig
 
 It is possible for a remote attacker to gain a reverse shell on the device using `nc`. It is also possible to `wget` files and write them to the `/var/config` directory on the device. This can be used by a remote attacker to download bash scripts or other files for carrying out post-exploitation activities on the system.
 
-_Note:_ `wget` will fail to fetch files — or rather will return empty files — if the server from which a particular file is being retrieved makes use of HTTPS_._
+_Note:_ `wget` will fail to fetch files - or rather will return empty files - if the server from which a particular file is being retrieved makes use of HTTPS_._
 
 ## Survey of affected devices
 
@@ -412,7 +412,7 @@ At the time this post was published, the number of vulnerable devices that were 
   </tr>
 </table>
 
-### UPDATE — July 15, 2020 (6 PM IST)
+### UPDATE - July 15, 2020 (6 PM IST)
 
 After this vulnerability was publicly disclosed, it was discovered that a sizeable number of vulnerable devices were omitted from the list above, due to the manufacturer having had made cursory changes (such as to the `<title>` tag) on the landing page of the management portal on some devices. This initially hindered the process of device discovery through fingerprinting, and the updated tally of publicly accessible vulnerable devices now reflects upward of the 20,000 mark.
 

@@ -1,5 +1,5 @@
 ---
-title: "Unauthenticated LocalSystem file enumeration in eMudhra emBridge"
+title: "Unauthenticated file system enumeration in eMudhra emBridge"
 date: 2026-11-13T19:55:00+05:30
 author: Karan Saini
 excerpt: emBridge exposes an unauthenticated local API running as LocalSystem. Any local process, or a web page served from the LAN, can abuse it to list the victim's drives and directories with system privileges.
@@ -13,6 +13,8 @@ tags:
   - local network access
   - windows
 ---
+
+**Note (9 Dec 2026):** This post assumes the attacker's page is served from the target's LAN, as in that case the browser will not show a Local Network Access (LNA) permission prompt. The same bug can also be triggered from a page on the public internet, as long as the target allows the LNA prompt. 
 
 # Introduction
 
@@ -39,23 +41,23 @@ While I only tested Windows, as per eMudhra's own advisory, the issue also affec
 
 ## The issue
 
-The API does not have authentication. Instead, requests are wrapped in an "encrypted" envelope:
+The API does not have authentication. Requests are instead wrapped in "encrypted" envelopes:
 
 ```
 {"encryptedRequest": "<base64>", "encryptionKeyId": "<32 hex>"}
 ```
 
-The AES key used for encryption is derived from the client-supplied `encryptionKeyId`, which is looked up in a hardcoded dictionary of 10,001 keyId-to-passphrase pairs (`emBridge.Utility.EncryptionHelper.encryptionDictionary`) inside the emBridge binary, which is [ConfuserEx](https://github.com/yck1509/ConfuserEx)-obfuscated.
+The AES key used for encryption is derived from `encryptionKeyId`, which is client-supplied. The value is looked up in a hardcoded dictionary of 10,001 keyId-to-passphrase pairs (`emBridge.Utility.EncryptionHelper.encryptionDictionary`) inside the emBridge binary, which is [ConfuserEx](https://github.com/yck1509/ConfuserEx)-obfuscated.
 
-Since the dictionary is compiled into the product, anyone with a copy of the installer can extract it and build a valid request. Using a keyId from the 5.9.1.0 binary, I built envelopes for the `ListToken`, `ListAllCert` and `GenrateCSR` endpoints, and the service accepted them. The same keyId also appears in my emBridge logs from September 2024 through November 2026.
+Since the dictionary is compiled into the product, anyone with a copy of the installer can trivially extract the dictionary and use it to build a valid request with the information above. Using a keyId extracted from the targeted binary, I built envelopes for the `ListToken`, `ListAllCert` and `GenrateCSR` endpoints, which were accepted by the service.
 
-The API sets `Access-Control-Allow-Origin: *` on all of its responses, which allows pages from any origin to read them. The installer also writes `127.0.0.1 localhost.emudhra.com` to the hosts file and adds a locally generated CA (`CN=eMudhra Local CA`) to the machine and user Root stores. At least on Windows, this means the browser trusts `https://localhost.emudhra.com:26769` without a warning.
+The API includes an `Access-Control-Allow-Origin: *` header in all responses, allowing pages from any origin to read response contents. The emBridge installer also writes `127.0.0.1 localhost.emudhra.com` to the hosts file and adds a locally generated CA (`CN=eMudhra Local CA`) to the machine and user Root stores. At least on Windows, this means that browsers will trust `https://localhost.emudhra.com:26769` without a warning.
 
-Among the exposed controllers is `FileBrowserController`, with two actions: `GetDrives` and `GetContent(String BasePath)`. The service runs as LocalSystem, so these actions can list directories that require elevated privileges.
+Among the exposed controllers is `FileBrowserController`, with actions `GetDrives` and `GetContent(String BasePath)`. Since the service runs as LocalSystem, these actions can list even those directories that require elevated privileges.
 
 ## Non-admin to LocalSystem
 
-On a standard (non-administrator) account:
+On a standard, non-administrator account:
 
 ```
 Get-ChildItem C:\Windows\System32\config                 -> UnauthorizedAccessException
@@ -65,13 +67,13 @@ Get-ChildItem C:\ProgramData\Microsoft\Windows\SystemData -> UnauthorizedAccessE
 GET /FileBrowser/GetContent?BasePath=C:\ProgramData\Microsoft\Windows\SystemData -> lists S-1-5-18
 ```
 
-The operating system denies the user, but the emBridge API returns the listing without a hitch. Any local process, regardless of privilege, can enumerate ACL-protected paths through the service.
+In the example above, the operating system throws an `UnauthorizedAccessException` to the user, while calling the emBridge API returns the listing without a hitch. This means that any local process, regardless of privilege, can enumerate ACL-protected paths by abusing the service.
 
 ## From a web page
 
-Because of the wildcard CORS header, a web page can abuse the same behaviour. I served a page from a second machine on my LAN (`http://192.168.29.177`) and opened it in Firefox on the target (`192.168.29.33`). Without any prompt for local network access, the page read `/DSC/Version`, `/FileBrowser/GetDrives`, `/FileBrowser/GetContent` (`C:\Users`) and `/DSCClient/ListProviders`, and a recursive walk of every drive (file names and sizes) streamed back to the attacker host.
+The API's wildcard CORS header means that any web page can also abuse the same flaw. To demonstrate, I served a web page from a second machine on my LAN (`http://192.168.29.177`) and opened it in Firefox on the target machine (`192.168.29.33`). Without prompting for local network access, the page read `/DSC/Version`, `/FileBrowser/GetDrives`, `/FileBrowser/GetContent` (`C:\Users`) and `/DSCClient/ListProviders`, and performed a recursive walk of every drive (file names and sizes), streaming it back to the attacker host.
 
-A LAN peer hitting `https://<target-ip>:26769` directly is blocked by Windows Firewall by default, even though the emBridge service listener is bound to `0.0.0.0`. A page served from the public internet is blocked by the browser's Local Network Access (LNA) restrictions. The only route to exploitation is via a page on the LAN.
+A LAN peer hitting `https://<target-ip>:26769` directly will be blocked by Windows Firewall by default, even though the emBridge service listener is bound to `0.0.0.0`. This means that an attacker has to get the target to click on a URL in order to exploit the vulnerability. A page served from the public internet will be subject to the browser's Local Network Access (LNA) restrictions, so the exploit will only work if the target clicks "allow" on the LNA prompt. Pages served on the LAN do not produce a prompt.
 
 ## The advisory
 
@@ -86,9 +88,9 @@ I don't fully agree about directory structures and file names being "non-sensiti
 
 ## Local Network Access restrictions
 
-LNA classifies requests by the address space of the page and of the target. A page served from a LAN address is a *local* origin; `localhost.emudhra.com` resolves to `127.0.0.1`, which is a *loopback* target. At present, browsers do not gate local-to-loopback requests. The [WICG LNA specification](https://wicg.github.io/local-network-access/) notes that "Chromium only implements Local Network Access restrictions for public to local or loopback requests, and does not enforce the permission for cross-origin local requests." Microsoft's documentation for Edge states that "LNA restrictions don't yet apply to local->local or local->loopback requests."
+LNA classifies requests based on the address space of the page and of the target. A page served from a LAN address is a *local* origin. `localhost.emudhra.com` resolves to `127.0.0.1`, which is a *loopback* target. At present, browsers do not gate local-to-loopback requests. The [WICG LNA specification](https://wicg.github.io/local-network-access/) notes that "Chromium only implements Local Network Access restrictions for public to local or loopback requests, and does not enforce the permission for cross-origin local requests." Microsoft's documentation for Edge states that "LNA restrictions don't yet apply to local->local or local->loopback requests."
 
-Therefore, "a browser that does not enforce LNA" is -- for a LAN-hosted page, which is a stated precondition for the attack -- any current build of Chrome, Firefox, or Edge, with default configuration. I also verified this independently instead of relying solely on documentation.
+Therefore, "a browser that does not enforce LNA" -- for a LAN-hosted page, which is a stated precondition for the attack -- is any current build of Chrome, Firefox, or Edge, with default configuration. I also verified this independently instead of relying solely on documentation.
 
 | Attacker origin | Chrome | Firefox |
 |---|---|---|
@@ -96,9 +98,9 @@ Therefore, "a browser that does not enforce LNA" is -- for a LAN-hosted page, wh
 | HTTPS, private LAN IP -> loopback | allowed, no prompt | allowed, no prompt |
 | Public origin -> loopback | blocked (LNA) | blocked (LNA) |
 
-LNA only blocks a page served from the public internet, which is not the attack described above, nor the one described in eMudhra's advisory. Chromium does intend to enforce LNA for local-to-loopback requests at some point ([WICG/local-network-access#17](https://github.com/WICG/local-network-access/issues/17)), but no current version of Chrome or Edge does this.
+LNA will only kick in when a page is served from the public internet, which is not the attack described above, nor the one described in eMudhra's advisory. While Chromium does intend to enforce LNA for local-to-loopback requests at some point ([WICG/local-network-access#17](https://github.com/WICG/local-network-access/issues/17)), no current version does this.
 
-I agree that the scope of this issue is narrow. The attacker needs to serve a page on the victim's LAN, and the victim needs to open it. However, the advisory disingenuously tries to narrow the scope further by listing LNA as a precondition, implying that in order for the attack to work, the victim would have had to **1.** disable an enabled-by-default browser protection, *or* **2.** use an insecure browser.
+I do agree with eMudhra that the scope of this issue is narrow. The attacker needs to serve a page on the target user's LAN, and the target user needs to open it. However, the advisory disingenuously tries to narrow the scope further by listing LNA as a precondition, implying that in order for the attack to work, the target user would have had to **1.** disable an enabled-by-default browser protection, *or* **2.** use an insecure browser.
 
 The advisory also does not mention the non-browser path. A local, unprivileged process can list privileged paths through the service without a browser or a LAN page being involved. 
 
@@ -121,9 +123,9 @@ The code used for the Proof of Concept video is available [here](https://gist.gi
 
 ## Disclosure timeline
 
-- 30 Oct 2026 — Reported to eMudhra via CERT-In
-- 04 Nov 2026 — eMudhra acknowledged the report via CERT-In
-- 06 Nov 2026 — CERT-In relayed that the issue was fixed in emBridge 5.9.4
-- 11 Nov 2026 — eMudhra published its advisory for CVE-2026-125659
-- 13 Nov 2026 — CERT-In published vulnerability note CIVN-2026-0549
-- 13 Nov 2026 — Public disclosure
+- 30 Oct 2026 - Reported to eMudhra via CERT-In
+- 04 Nov 2026 - eMudhra acknowledged the report via CERT-In
+- 06 Nov 2026 - CERT-In relayed that the issue was fixed in emBridge 5.9.4
+- 11 Nov 2026 - eMudhra published its advisory for CVE-2026-125659
+- 13 Nov 2026 - CERT-In published vulnerability note CIVN-2026-0549
+- 13 Nov 2026 - Public disclosure

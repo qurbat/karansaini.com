@@ -64,8 +64,8 @@ When prompted to demonstrate code execution with these protections disabled, Cla
 A Proof of Concept (archive containing `.ups` and ROM file) that reliably crashes Windows builds of Snes9x 1.63 on load is available [here](https://github.com/user-attachments/files/26470919/poc_crash.zip).
 
 ## Disclosure timeline
-* Apr 4, 2026 — Vendor informed of vulnerability via [GitHub issue](https://github.com/snes9xgit/snes9x/issues/1035)
-* Apr 4, 2026 — CVE requested from MITRE
-* Apr 6, 2026 — Patched by [commit 96b3661](https://github.com/snes9xgit/snes9x/commit/96b366100172723f6314c40e237b370f4f7b59f4)
-* Jun 11, 2026 — CVE assigned
-* Jun 17, 2026 — Vulnerability publicly disclosed
+* Apr 4, 2026 - Vendor informed of vulnerability via [GitHub issue](https://github.com/snes9xgit/snes9x/issues/1035)
+* Apr 4, 2026 - CVE requested from MITRE
+* Apr 6, 2026 - Patched by [commit 96b3661](https://github.com/snes9xgit/snes9x/commit/96b366100172723f6314c40e237b370f4f7b59f4)
+* Jun 11, 2026 - CVE assigned
+* Jun 17, 2026 - Vulnerability publicly disclosed

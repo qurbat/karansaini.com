@@ -17,7 +17,7 @@ Footage of this talk <a href="https://hasgeek.com/cashlessconsumer/upi-recon-usi
 <div class="entry" markdown="1">
 ![rootconf](/media/root-conf.png)
 
-In January 2020, I delivered a brief talk documenting various techniques that individuals could employ to circumvent outages — at least partially — that may be caused by a network shutdown.
+In January 2020, I delivered a brief talk documenting various techniques that individuals could employ to circumvent outages - at least partially - that may be caused by a network shutdown.
 
 Footage of this talk <a href="https://www.youtube.com/watch?v=SQHdTeWgUXY">is available here.</a>
 </div>

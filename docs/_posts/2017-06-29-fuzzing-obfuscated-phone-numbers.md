@@ -22,7 +22,7 @@ The potential threat posed by someone knowing your phone number might seem trivi
 
 In the case of the previously mentioned vulnerability, an attacker could have used it to query sensitive, personally identifiable information of any T-Mobile subscriber by knowing just their phone number.
 
-The data which was being leaked included information such as—account number, status and creation date, SIM IMSI number, e-mail address, encrypted security question answers, as well as details about when the account password was last changed.
+The data which was being leaked included information such as-account number, status and creation date, SIM IMSI number, e-mail address, encrypted security question answers, as well as details about when the account password was last changed.
 
 Furthermore, the accumulated information could then be used to aid what is called a ‘SIM swap’ attack, which allows attackers to gain access to and have complete control over a person’s mobile phone number, including all incoming and outgoing communication (calls, text messages and voicemail).
 
@@ -42,13 +42,13 @@ If the submitted e-mail address or username corresponds to an existing account, 
 
 The attacker would then head over to PayPal’s website for more information regarding the phone number.
 
-The process here is similar—the attacker would enter the e-mail address of the target on the ‘Having trouble logging in?’ page and use the response to add to the currently incomplete phone number.
+The process here is similar-the attacker would enter the e-mail address of the target on the ‘Having trouble logging in?’ page and use the response to add to the currently incomplete phone number.
 
 ![](/media/jan_14_2018_3.png){: width="250" }
 
 A look at the target&#8217;s social media profiles allows for a conclusion to be made about their current city of residence, which in this case is: New York, USA.
 
-The attacker then looks through the assigned area codes for the city and finds that only one area code starts with the digit ‘3’—which, if you remember, matches the first one digit earlier retrieved from PayPal.
+The attacker then looks through the assigned area codes for the city and finds that only one area code starts with the digit ‘3’-which, if you remember, matches the first one digit earlier retrieved from PayPal.
 
 ![](/media/jan_14_2018_8.png){: width="250" }
 
@@ -84,7 +84,7 @@ The target’s general location and previously retrieved first one digit would t
 
 The phone number prefixes (which are the three digits following the area code) would be parsed into a list of possible phone numbers belonging to the target, with number prefixes ranging from 200-999.
 
-The exact phone number would then be confirmed by submitting phone numbers from the compiled list to the &#8216;Forgot password&#8217; page on Facebook, and looking for when the full name of the target is returned, or&nbsp;when distinctive characteristics—such as an unusual e-mail address domain are found to match with the originally provided e-mail address.
+The exact phone number would then be confirmed by submitting phone numbers from the compiled list to the &#8216;Forgot password&#8217; page on Facebook, and looking for when the full name of the target is returned, or&nbsp;when distinctive characteristics-such as an unusual e-mail address domain are found to match with the originally provided e-mail address.
 
 The websites mentioned in this report play an pivotal part in allowing for extrapolation of obfuscated phone numbers, however, it should be noted that the sites mentioned are only two from a list of several other popular websites which pave way for the same end result.
 

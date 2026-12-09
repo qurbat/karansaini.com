@@ -24,7 +24,7 @@ A significant chunk of Delhi police’s online infrastructure was accessible wit
 
 ["The Election Commission Website Has Put Your Phone Number And Email Address At Risk" - **December 23, 2019** - huffpost.com](https://www.huffpost.com/archive/in/entry/election-commission-website-leaked-phone-number-email-address_in_5df9b653e4b0d6c84b7588c8)
 
-A security flaw in the ECI website put at risk not just the electoral roll, but all the other information gathered about voters as well—potentially putting the personal information of every Indian at risk.
+A security flaw in the ECI website put at risk not just the electoral roll, but all the other information gathered about voters as well-potentially putting the personal information of every Indian at risk.
 
 ["Security researcher finds serious flaw in Aadhaar system" - **March 24, 2018** - scroll.in](https://scroll.in/latest/873159/security-researcher-finds-serious-flaw-in-aadhaar-system-that-leaves-data-open-for-download-report)
 
