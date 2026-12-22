@@ -18,6 +18,10 @@ While the government and telecom companies drag their feet on bringing transpare
 
 ## Application Security
 
+["India's election body website flaw exposing voter data fixed after Reuters findings" - **November 27, 2026** - reuters.com](https://www.reuters.com/world/indias-election-body-website-flaw-exposing-voter-data-fixed-after-reuters-2026-11-27/)
+
+A security flaw in India's Election Commission (ECI) website that was allowing access to sensitive personal details and documents of some voters has been fixed, after Reuters discovered the vulnerability and alerted the institution.
+
 ["CERT-In flags fresh eMudhra vulnerability; researcher says reported 'more serious flaws'" - **November 16, 2026** - moneycontrol.com](https://www.moneycontrol.com/news/business/cert-in-flags-fresh-emudhra-vulnerability-researcher-says-reported-more-serious-flaws-14081037.html)
 
 The latest flaw in eMudhra’s emBridge utility could expose file and folder names on users’ computers.
