@@ -28,7 +28,7 @@ The latest flaw in eMudhra’s emBridge utility could expose file and folder nam
 
 ["India's Election Commission fixes privacy flaws that exposed citizens' information-seeking data" - **March 7, 2024** - techcrunch.com](https://techcrunch.com/2024/03/07/india-election-commission-rti-privacy-flaws-fixed/)
 
-India’s federal election commission has fixed flaws on its website that exposed data related to citizens’ requests for information related to their voting eligibility status, local political candidates and parties, and technical details about electronic voting machines.
+India’s federal election commission has fixed flaws on its website that exposed data related to citizens’ requests.
 
 ["Researcher Uncovered Serious Flaw in Delhi Police Digital Infrastructure" - **June 25, 2020** - gadgets.ndtv.com](https://gadgets.ndtv.com/internet/news/dehli-police-digital-vulnerability-patched-bengaluru-researcher-2252068)
 
